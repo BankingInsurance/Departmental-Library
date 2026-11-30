@@ -9,7 +9,7 @@ st.set_page_config(
     page_title="Banking & Insurance LMS", page_icon="🏛️", layout="wide"
 )
 
-# ২. কাস্টম CSS ডিজাইন, বাটন হোভার, ওয়েলকাম ব্যানার ও হেডার
+# ২. কাস্টম CSS ডিজাইন, বাটন হোভার, টোটাল বুকস কার্ড, ওয়েলকাম ব্যানার ও হেডার
 st.markdown(
     """
     <style>
@@ -46,38 +46,89 @@ st.markdown(
         transition: all 0.2s ease-in-out;
     }
 
-    /* ওয়েলকাম ও নোটিশ ব্যানার */
+    /* টোটাল বুক টাইটেলস কার্ডের স্টাইল */
+    .total-books-card {
+        background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%);
+        border: 1px solid #cbd5e1;
+        border-top: 4px solid #1e3c72;
+        border-radius: 14px;
+        padding: 22px 20px;
+        min-height: 155px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+    .total-books-label {
+        font-size: 14px;
+        font-weight: 600;
+        color: #475569;
+        margin-bottom: 8px;
+        letter-spacing: 0.3px;
+    }
+    .total-books-number {
+        font-size: 38px;
+        font-weight: 800;
+        color: #1e3c72;
+        line-height: 1.1;
+    }
+    .total-books-sub {
+        font-size: 12px;
+        color: #64748b;
+        margin-top: 6px;
+    }
+
+    /* ডান পাশের ওয়েলকাম ও নোটিশ কার্ড */
     .welcome-banner {
-        background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+        background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+        border: 1px solid #cbd5e1;
         border-left: 5px solid #1e3c72;
-        border-top: 1px solid #e2e8f0;
-        border-right: 1px solid #e2e8f0;
-        border-bottom: 1px solid #e2e8f0;
-        padding: 18px 22px;
-        border-radius: 12px;
+        border-radius: 14px;
+        padding: 20px 24px;
+        min-height: 155px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
         color: #0f172a;
-        box-shadow: 0 3px 10px rgba(30, 60, 114, 0.08);
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
     }
     .welcome-banner h4 {
-        margin: 0 0 6px 0;
+        margin: 0 0 8px 0;
         color: #1e3c72;
-        font-size: 18px;
+        font-size: 19px;
         font-weight: 700;
     }
     .welcome-banner p {
-        margin: 0 0 10px 0;
+        margin: 0 0 14px 0;
         font-size: 14px;
         color: #334155;
-        line-height: 1.5;
+        line-height: 1.55;
     }
-    .latest-book-pill {
-        display: inline-block;
-        background-color: #1e3c72;
-        color: #ffffff;
-        padding: 6px 12px;
-        border-radius: 8px;
-        font-size: 13px;
+    .latest-book-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+    }
+    .latest-book-tag {
+        font-size: 12px;
+        font-weight: 700;
+        color: #1e3c72;
+        background-color: #dbeafe;
+        padding: 5px 10px;
+        border-radius: 6px;
+        border: 1px solid #bfdbfe;
+    }
+    .latest-book-title {
+        font-size: 13.5px;
         font-weight: 600;
+        color: #0f172a;
+        background-color: #f8fafc;
+        padding: 5px 12px;
+        border-radius: 6px;
+        border: 1px solid #e2e8f0;
     }
     </style>
 
@@ -201,7 +252,7 @@ menu = st.sidebar.radio(
 
 # ৬. বই অনুসন্ধান (Total Book Titles + Welcome Banner + Live Autocomplete + Cover)
 if menu == "🔍 Book Search":
-    st.subheader("📚 Library Book and Shelf Location Search")
+  st.subheader("📚 Library Book and Shelf Location Search")
 
   if not catalog.empty:
     # সর্বশেষ যুক্ত হওয়া বইয়ের টাইটেল নিরাপদে খুঁজে বের করা
@@ -212,27 +263,39 @@ if menu == "🔍 Book Search":
       if not non_empty_titles.empty:
         latest_book_title = non_empty_titles.iloc[-1]
 
-    left_col, right_col = st.columns([1, 3], vertical_alignment="center")
+    left_col, right_col = st.columns([1.15, 2.85], vertical_alignment="center")
 
     with left_col:
-      with st.container(border=True):
-        st.metric(label="📚 Total Book Titles", value=len(catalog))
+      st.markdown(
+          f"""
+          <div class="total-books-card">
+              <div class="total-books-label">📚 Total Book Titles</div>
+              <div class="total-books-number">{len(catalog)}</div>
+              <div class="total-books-sub">Cataloged in Library</div>
+          </div>
+          """,
+          unsafe_allow_html=True,
+      )
 
     with right_col:
       st.markdown(
           f"""
           <div class="welcome-banner">
-              <h4>👋 Welcome to Banking & Insurance Library</h4>
-              <p>
-                  <strong>Notice:</strong> Search book titles or authors below, or click any row in the catalog to view shelf location and cover. Library hours: Sun–Thu, 9:00 AM – 4:00 PM.
-              </p>
-              <div class="latest-book-pill">
-                  🆕 Latest Added: {latest_book_title}
+              <div>
+                  <h4>👋 Welcome to Banking & Insurance Library</h4>
+                  <p>
+                      <strong>Notice:</strong> Search by book title or author in the box below, or click any row in the catalog to inspect shelf location and cover. Library hours: Sun–Thu, 9:00 AM – 4:00 PM.
+                  </p>
+              </div>
+              <div class="latest-book-row">
+                  <span class="latest-book-tag">🆕 Latest Added</span>
+                  <span class="latest-book-title">{latest_book_title}</span>
               </div>
           </div>
           """,
           unsafe_allow_html=True,
       )
+
     st.markdown("---")
 
     # সাজেশনে শুধুমাত্র বইয়ের নাম ও লেখকের নাম দেখানো হচ্ছে
