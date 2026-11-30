@@ -9,33 +9,36 @@ st.set_page_config(
     page_title="Banking & Insurance LMS", page_icon="🏛️", layout="wide"
 )
 
-# ২. কাস্টম CSS ডিজাইন, বাটন হোভার, কার্ড, ব্যানার, সার্চ বক্স ও ফুটার
+# ২. পিডিফ অনুযায়ী কাস্টম CSS ডিজাইন ও হাইলাইটেড সার্চ বক্স
 st.markdown(
     """
     <style>
     #MainMenu {visibility: hidden;}
     footer {visibility: hidden;}
 
-    .header-box {
-        background: linear-gradient(135deg, #1b365d 0%, #26497a 100%);
+    .stApp {
+        background-color: #f1f5f9;
+    }
+
+    .pdf-header-card {
+        background: linear-gradient(135deg, #1b365d 0%, #274c77 100%);
         padding: 24px 28px;
         border-radius: 12px;
         color: #ffffff;
         text-align: center;
-        margin-bottom: 22px;
-        box-shadow: 0 4px 12px rgba(27, 54, 93, 0.16);
+        margin-bottom: 20px;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
     }
-    .header-box h1 {
+    .pdf-header-card h1 {
         margin: 0;
         font-size: 28px;
         font-weight: 700;
         color: #ffffff;
-        letter-spacing: 0.2px;
     }
-    .header-box p {
+    .pdf-header-card p {
         margin: 6px 0 0 0;
         font-size: 14.5px;
-        color: #dce6f5;
+        color: #e2e8f0;
     }
 
     /* সব বাটন ও ফর্ম সাবমিট বাটনের ওপর কারসার নিলে নীল রঙ */
@@ -47,234 +50,222 @@ st.markdown(
         transition: all 0.2s ease-in-out;
     }
 
-    /* পাশাপাশি থাকা কলামগুলোকে সমান উচ্চতায় রাখা */
-    div[data-testid="stHorizontalBlock"] {
-        align-items: stretch !important;
-    }
-    div[data-testid="stHorizontalBlock"] > div[data-testid="column"] > div {
-        height: 100% !important;
-    }
-    div[data-testid="stHorizontalBlock"] > div[data-testid="column"] > div > div[data-testid="stMarkdownContainer"] {
-        height: 100% !important;
-    }
-
-    /* বাম পাশের স্ট্যাক কন্টেইনার */
-    .left-stack {
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        gap: 14px;
-        height: 100%;
-    }
-
-    /* TOTAL BOOK TITLES কার্ড */
-    .total-books-card {
-        background: #ffffff;
+    /* বাম পাশের TOTAL BOOK TITLES কার্ড */
+    .pdf-stat-card {
+        background-color: #ffffff;
         border: 1px solid #cbd5e1;
-        border-top: 4px solid #1b365d;
         border-radius: 12px;
-        padding: 18px 20px;
+        padding: 20px 18px;
         text-align: center;
-        box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
+        margin-bottom: 12px;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
     }
-    .total-books-label {
-        font-size: 12px;
+    .pdf-stat-label {
+        font-size: 11.5px;
         font-weight: 700;
         color: #475569;
+        letter-spacing: 0.9px;
         text-transform: uppercase;
-        letter-spacing: 0.8px;
         margin-bottom: 6px;
     }
-    .total-books-number {
-        font-size: 40px;
+    .pdf-stat-num {
+        font-size: 38px;
         font-weight: 800;
-        color: #1b365d;
+        color: #0f172a;
         line-height: 1.1;
     }
-    .total-books-sub {
+    .pdf-stat-sub {
         font-size: 12.5px;
         color: #64748b;
         margin-top: 6px;
     }
 
-    /* CATALOG SCOPE কার্ড */
-    .scope-card {
-        background: #f8fafc;
+    /* বাম পাশের CATALOG SCOPE কার্ড */
+    .pdf-scope-card {
+        background-color: #ffffff;
         border: 1px solid #cbd5e1;
         border-radius: 12px;
         padding: 12px 16px;
         display: flex;
-        align-items: center;
         justify-content: space-between;
-        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        align-items: center;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
     }
-    .scope-label {
-        font-size: 11.5px;
+    .pdf-scope-title {
+        font-size: 11px;
         font-weight: 700;
         color: #475569;
-        letter-spacing: 0.7px;
+        letter-spacing: 0.8px;
         text-transform: uppercase;
     }
-    .scope-badge {
+    .pdf-scope-val {
         background-color: #dcfce7;
-        color: #166534;
+        color: #15803d;
         border: 1px solid #86efac;
         font-size: 12px;
         font-weight: 700;
+        padding: 2px 10px;
+        border-radius: 999px;
+    }
+
+    /* ডান পাশের WELCOME কার্ড */
+    .pdf-welcome-card {
+        background-color: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 12px;
+        padding: 20px 24px;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+    .pdf-hours-tag {
+        display: inline-block;
+        background-color: #f1f5f9;
+        border: 1px solid #cbd5e1;
+        color: #334155;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 4px 12px;
+        border-radius: 8px;
+        margin-bottom: 10px;
+    }
+    .pdf-welcome-title {
+        margin: 0 0 8px 0;
+        font-size: 18px;
+        font-weight: 800;
+        color: #0f172a;
+        letter-spacing: 0.4px;
+        text-transform: uppercase;
+    }
+    .pdf-welcome-desc {
+        margin: 0 0 14px 0;
+        font-size: 14px;
+        color: #334155;
+        line-height: 1.5;
+    }
+    .pdf-welcome-bottom {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding-top: 10px;
+        border-top: 1px solid #e2e8f0;
+    }
+    .pdf-latest-text {
+        font-size: 13px;
+        color: #0f172a;
+    }
+    .pdf-latest-text strong {
+        color: #1b365d;
+    }
+    .pdf-indexed-badge {
+        background-color: #eff6ff;
+        color: #1d4ed8;
+        border: 1px solid #bfdbfe;
+        font-size: 12px;
+        font-weight: 600;
         padding: 3px 10px;
         border-radius: 999px;
     }
 
-    /* ডান পাশের ওয়েলকাম ও নোটিশ ব্যানার */
-    .welcome-banner {
-        background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
-        border: 1px solid #cbd5e1;
-        border-left: 5px solid #1b365d;
-        border-radius: 12px;
-        padding: 20px 24px;
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        color: #0f172a;
-        box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+    /* চোখে পড়ার মতো হাইলাইটেড সার্চ কার্ড */
+    .pdf-search-card {
+        background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+        border: 1.5px solid #93c5fd;
+        border-left: 6px solid #1b365d;
+        border-radius: 14px;
+        padding: 18px 22px 10px 22px;
+        margin-top: 18px;
+        margin-bottom: 18px;
+        box-shadow: 0 6px 18px rgba(27, 54, 93, 0.10);
     }
-    .hours-pill {
-        display: inline-block;
-        background-color: #e2e8f0;
-        color: #1e293b;
-        font-size: 12px;
-        font-weight: 600;
-        padding: 5px 12px;
-        border-radius: 8px;
-        margin-bottom: 10px;
-    }
-    .welcome-banner h4 {
-        margin: 0 0 8px 0;
-        color: #1b365d;
-        font-size: 18px;
-        font-weight: 800;
-        letter-spacing: 0.3px;
-        text-transform: uppercase;
-    }
-    .welcome-banner p {
-        margin: 0 0 14px 0;
-        font-size: 14px;
-        color: #334155;
-        line-height: 1.55;
-    }
-    .banner-footer-row {
+    .pdf-search-top {
         display: flex;
         flex-wrap: wrap;
-        align-items: center;
         justify-content: space-between;
-        gap: 10px;
-        padding-top: 8px;
-        border-top: 1px solid #e2e8f0;
-    }
-    .latest-book-wrap {
-        display: flex;
-        flex-wrap: wrap;
         align-items: center;
         gap: 8px;
+        margin-bottom: 6px;
     }
-    .latest-book-label {
-        font-size: 12px;
+    .pdf-search-title {
+        margin: 0;
+        font-size: 19px;
+        font-weight: 800;
+        color: #1b365d;
+    }
+    .pdf-search-badge {
+        background-color: #1b365d;
+        color: #ffffff;
+        font-size: 11.5px;
         font-weight: 700;
-        color: #1b365d;
+        padding: 3px 10px;
+        border-radius: 999px;
+        letter-spacing: 0.3px;
     }
-    .latest-book-value {
+    .pdf-search-hint {
+        margin: 0 0 8px 0;
         font-size: 13px;
-        font-weight: 600;
-        color: #0f172a;
-        background-color: #ffffff;
-        padding: 4px 10px;
-        border-radius: 6px;
-        border: 1px solid #cbd5e1;
-    }
-    .shelf-indexed-badge {
-        font-size: 12px;
-        font-weight: 600;
-        color: #1b365d;
-        background-color: #e0e7ff;
-        border: 1px solid #c7d2fe;
-        padding: 4px 10px;
-        border-radius: 6px;
+        color: #334155;
     }
 
-    /* সার্চ সেকশন ও স্টাইলিশ বক্স */
-    .search-section-box {
-        background: #ffffff;
-        border: 1px solid #cbd5e1;
-        border-top: 4px solid #1b365d;
-        border-radius: 12px;
-        padding: 18px 22px 10px 22px;
-        margin-bottom: 16px;
-        box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
-    }
-    .search-heading {
-        margin: 0 0 10px 0;
-        font-size: 19px;
-        font-weight: 700;
-        color: #1b365d;
+    /* Selectbox লেবেল ও ইনপুট বক্সকে আরও স্পষ্ট ও দৃশ্যমান করা */
+    div[data-testid="stSelectbox"] label p {
+        font-size: 14px !important;
+        font-weight: 700 !important;
+        color: #0f172a !important;
     }
     div[data-baseweb="select"] > div {
         background-color: #ffffff !important;
         border-radius: 10px !important;
-        border: 1.5px solid #94a3b8 !important;
-        min-height: 44px !important;
-        box-shadow: 0 2px 6px rgba(27, 54, 93, 0.05) !important;
+        border: 2px solid #1b365d !important;
+        min-height: 48px !important;
+        box-shadow: 0 3px 10px rgba(27, 54, 93, 0.08) !important;
         transition: all 0.2s ease-in-out !important;
     }
     div[data-baseweb="select"] > div:hover {
-        border-color: #1b365d !important;
-        box-shadow: 0 4px 10px rgba(27, 54, 93, 0.12) !important;
+        background-color: #f8fafc !important;
+        border-color: #0f294a !important;
+        box-shadow: 0 5px 14px rgba(27, 54, 93, 0.16) !important;
     }
     div[data-baseweb="select"] > div:focus-within {
-        border-color: #1b365d !important;
-        box-shadow: 0 0 0 3px rgba(27, 54, 93, 0.16) !important;
+        border-color: #1d4ed8 !important;
+        box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.20) !important;
     }
 
-    /* ক্যাটালগ হেডার ও ফিল্টার রো */
-    .catalog-title-row {
+    /* ক্যাটালগ কার্ড হেডার */
+    .pdf-catalog-head {
         display: flex;
         flex-wrap: wrap;
         align-items: baseline;
-        gap: 10px;
-        margin-bottom: 6px;
+        gap: 8px;
+        margin-bottom: 8px;
     }
-    .catalog-title-main {
-        font-size: 20px;
+    .pdf-catalog-title {
+        font-size: 19px;
         font-weight: 700;
         color: #0f172a;
-        margin: 0;
     }
-    .catalog-title-tip {
+    .pdf-catalog-sub {
         font-size: 13px;
         color: #64748b;
     }
 
-    /* ফুটার স্টাইল */
-    .app-footer {
-        margin-top: 28px;
-        padding: 14px 18px;
-        background-color: #f8fafc;
-        border-top: 1px solid #cbd5e1;
+    /* ফুটার */
+    .pdf-footer {
+        margin-top: 24px;
+        padding: 12px 16px;
+        background-color: #ffffff;
+        border: 1px solid #cbd5e1;
         border-radius: 10px;
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
         align-items: center;
-        font-size: 12.5px;
+        font-size: 12px;
         color: #475569;
     }
     </style>
 
-    <div class="header-box">
+    <div class="pdf-header-card">
         <h1>Departmental Library Management System</h1>
         <p>Department of Banking &amp; Insurance &bull; University of Chittagong</p>
     </div>
@@ -312,7 +303,6 @@ def fetch_book_cover(title, author=""):
     clean_title = str(title).strip() if pd.notna(title) else ""
     clean_author = str(author).strip() if pd.notna(author) else ""
 
-    # জার্নালের নামের সাথে মিললে সব সময় নির্দিষ্ট মলাট দেখাবে
     if cu_journal_cover.startswith(("http://", "https://")) and (
         "journal of business administration" in clean_title.lower()
         or "chittagong university journal" in clean_title.lower()
@@ -392,10 +382,9 @@ menu = st.sidebar.radio(
     ],
 )
 
-# ৬. বই অনুসন্ধান (PDF লেআউট অনুযায়ী সাজানো)
+# ৬. বই অনুসন্ধান (পিডিফ ডিজাইন + হাইলাইটেড সার্চ বক্স)
 if menu == "🔍 Book Search":
   if not catalog.empty:
-    # সর্বশেষ যুক্ত হওয়া বইয়ের টাইটেল নিরাপদে খুঁজে বের করা
     latest_book_title = "N/A"
     if "Title" in catalog.columns:
       non_empty_titles = catalog["Title"].dropna().astype(str).str.strip()
@@ -408,16 +397,14 @@ if menu == "🔍 Book Search":
     with left_col:
       st.markdown(
           f"""
-          <div class="left-stack">
-              <div class="total-books-card">
-                  <div class="total-books-label">TOTAL BOOK TITLES</div>
-                  <div class="total-books-number">{len(catalog)}</div>
-                  <div class="total-books-sub">Cataloged in Library</div>
-              </div>
-              <div class="scope-card">
-                  <span class="scope-label">CATALOG SCOPE</span>
-                  <span class="scope-badge">Active</span>
-              </div>
+          <div class="pdf-stat-card">
+              <div class="pdf-stat-label">TOTAL BOOK TITLES</div>
+              <div class="pdf-stat-num">{len(catalog)}</div>
+              <div class="pdf-stat-sub">Cataloged in Library</div>
+          </div>
+          <div class="pdf-scope-card">
+              <span class="pdf-scope-title">CATALOG SCOPE</span>
+              <span class="pdf-scope-val">Active</span>
           </div>
           """,
           unsafe_allow_html=True,
@@ -426,33 +413,32 @@ if menu == "🔍 Book Search":
     with right_col:
       st.markdown(
           f"""
-          <div class="welcome-banner">
-              <div>
-                  <div class="hours-pill">Library Hours: Sun&ndash;Thu, 9:00 AM &ndash; 4:00 PM</div>
-                  <h4>WELCOME TO BANKING &amp; INSURANCE LIBRARY</h4>
-                  <p>
-                      Search by book title or author in the box below, or click any row in the catalog to inspect shelf location and cover.
-                  </p>
+          <div class="pdf-welcome-card">
+              <div class="pdf-hours-tag">Library Hours: Sun-Thu, 9:00 AM &ndash; 4:00 PM</div>
+              <div class="pdf-welcome-title">WELCOME TO BANKING &amp; INSURANCE LIBRARY</div>
+              <div class="pdf-welcome-desc">
+                  Search by book title or author in the box below, or click any row in the catalog to inspect shelf location and cover.
               </div>
-              <div class="banner-footer-row">
-                  <div class="latest-book-wrap">
-                      <span class="latest-book-label">Latest Added:</span>
-                      <span class="latest-book-value">{latest_book_title}</span>
+              <div class="pdf-welcome-bottom">
+                  <div class="pdf-latest-text">
+                      <strong>Latest Added:</strong> {latest_book_title}
                   </div>
-                  <span class="shelf-indexed-badge">Physical Shelf Indexed</span>
+                  <span class="pdf-indexed-badge">Physical Shelf Indexed</span>
               </div>
           </div>
           """,
           unsafe_allow_html=True,
       )
 
-    st.markdown("<br>", unsafe_allow_html=True)
-
-    # সার্চ সেকশন ও স্টাইলিশ সার্চ বক্স
+    # চোখে পড়ার মতো হাইলাইটেড সার্চ বক্স কার্ড
     st.markdown(
         """
-        <div class="search-section-box">
-            <div class="search-heading">Library Book and Shelf Location Search</div>
+        <div class="pdf-search-card">
+            <div class="pdf-search-top">
+                <div class="pdf-search-title">🔍 Library Book and Shelf Location Search</div>
+                <span class="pdf-search-badge">Instant Shelf &amp; Cover Lookup</span>
+            </div>
+            <div class="pdf-search-hint">Click the search box below and type a book title or author name to locate its shelf immediately.</div>
         </div>
         """,
         unsafe_allow_html=True,
@@ -472,20 +458,19 @@ if menu == "🔍 Book Search":
 
     st.markdown("<br>", unsafe_allow_html=True)
 
-    # ক্যাটালগ হেডার ও Shelf Filter ড্রপডাউন
-    cat_left, cat_right = st.columns([2.8, 1.2], vertical_alignment="center")
-    with cat_left:
+    # ক্যাটালগ হেডার ও Shelf Filter
+    head_left, head_right = st.columns([2.8, 1.2], vertical_alignment="center")
+    with head_left:
       st.markdown(
           """
-          <div class="catalog-title-row">
-              <span class="catalog-title-main">Complete Book Catalog</span>
-              <span class="catalog-title-tip">&mdash; Tip: Click any row in the table below to view its details and cover.</span>
+          <div class="pdf-catalog-head">
+              <span class="pdf-catalog-title">Complete Book Catalog</span>
+              <span class="pdf-catalog-sub">&mdash; Tip: Click any row in the table below to view its details and cover.</span>
           </div>
           """,
           unsafe_allow_html=True,
       )
-
-    with cat_right:
+    with head_right:
       if "Shelf_No" in catalog.columns:
         shelves = sorted([
             str(s).strip()
@@ -535,10 +520,9 @@ if menu == "🔍 Book Search":
       except TypeError:
         st.dataframe(filtered_catalog, use_container_width=True)
 
-    # ফুটার বার
     st.markdown(
         """
-        <div class="app-footer">
+        <div class="pdf-footer">
             <span><strong>Departmental Library Management System</strong> &bull; Department of Banking &amp; Insurance, University of Chittagong</span>
             <span>Page 1 of 1</span>
         </div>
