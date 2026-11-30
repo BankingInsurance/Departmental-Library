@@ -170,25 +170,76 @@ menu = st.sidebar.radio(
 if menu == "🔍 Book Search":
   st.subheader("📚 Library Book and Shelf Location Search")
 
-  if not catalog.empty:
-    col1, col2, col3 = st.columns(3)
-    with col1:
-      st.metric(label="📚 Total Book Titles", value=len(catalog))
-    with col2:
-      if "Available_Copies" in catalog.columns:
-        total_copies = int(
-            pd.to_numeric(catalog["Available_Copies"], errors="coerce")
-            .fillna(0)
-            .sum()
-        )
-      else:
-        total_copies = len(catalog)
-      st.metric(label="📖 Available Copies", value=total_copies)
-    with col3:
-      total_subjects = (
-          catalog["Subject"].nunique() if "Subject" in catalog.columns else "N/A"
+  # সর্বশেষ যুক্ত হওয়া বইয়ের টাইটেল নিরাপদে খুঁজে বের করা
+    latest_book_title = "N/A"
+    if "Title" in catalog.columns:
+      non_empty_titles = catalog["Title"].dropna().astype(str).str.strip()
+      non_empty_titles = non_empty_titles[non_empty_titles != ""]
+      if not non_empty_titles.empty:
+        latest_book_title = non_empty_titles.iloc[-1]
+
+    # ব্যানার কার্ডের জন্য অতিরিক্ত হালকা CSS
+    st.markdown(
+        """
+        <style>
+        .welcome-banner {
+            background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+            border-left: 5px solid #1e3c72;
+            border-top: 1px solid #e2e8f0;
+            border-right: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 18px 22px;
+            border-radius: 12px;
+            color: #0f172a;
+            box-shadow: 0 3px 10px rgba(30, 60, 114, 0.08);
+        }
+        .welcome-banner h4 {
+            margin: 0 0 6px 0;
+            color: #1e3c72;
+            font-size: 18px;
+            font-weight: 700;
+        }
+        .welcome-banner p {
+            margin: 0 0 10px 0;
+            font-size: 14px;
+            color: #334155;
+            line-height: 1.5;
+        }
+        .latest-book-pill {
+            display: inline-block;
+            background-color: #1e3c72;
+            color: #ffffff;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    left_col, right_col = st.columns([1, 3], vertical_alignment="center")
+
+    with left_col:
+      with st.container(border=True):
+        st.metric(label="📚 Total Book Titles", value=len(catalog))
+
+    with right_col:
+      st.markdown(
+          f"""
+          <div class="welcome-banner">
+              <h4>👋 Welcome to Banking & Insurance Library</h4>
+              <p>
+                  <strong>Notice:</strong> Search book titles or authors above, or click any row in the catalog to view shelf location and cover. Library hours: Sun–Thu, 9:00 AM – 4:00 PM.
+              </p>
+              <div class="latest-book-pill">
+                  🆕 Latest Added: {latest_book_title}
+              </div>
+          </div>
+          """,
+          unsafe_allow_html=True,
       )
-      st.metric(label="🗂️ Total Subjects", value=total_subjects)
 
     st.markdown("---")
 
