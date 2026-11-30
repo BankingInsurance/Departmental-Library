@@ -9,7 +9,7 @@ st.set_page_config(
     page_title="Banking & Insurance LMS", page_icon="🏛️", layout="wide"
 )
 
-# ২. পিডিফ অনুযায়ী কাস্টম CSS ডিজাইন ও হাইলাইটেড সার্চ বক্স
+# ২. পিডিফ অনুযায়ী কাস্টম CSS ডিজাইন, হাইলাইটেড সার্চ বক্স ও সেন্টার্ড ডিটেইল্ড ফুটার
 st.markdown(
     """
     <style>
@@ -249,19 +249,36 @@ st.markdown(
         color: #64748b;
     }
 
-    /* ফুটার */
+    /* সেন্টার্ড ও ডিটেইল্ড ফুটার */
     .pdf-footer {
-        margin-top: 24px;
-        padding: 12px 16px;
+        margin-top: 28px;
+        padding: 18px 22px;
         background-color: #ffffff;
         border: 1px solid #cbd5e1;
-        border-radius: 10px;
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: center;
-        font-size: 12px;
+        border-top: 3px solid #1b365d;
+        border-radius: 12px;
+        text-align: center;
+        font-size: 12.5px;
         color: #475569;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .pdf-footer-title {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: #1b365d;
+        margin-bottom: 6px;
+    }
+    .pdf-footer-meta {
+        margin-bottom: 6px;
+        line-height: 1.6;
+        color: #334155;
+    }
+    .pdf-footer-copy {
+        font-size: 11.5px;
+        color: #64748b;
+        border-top: 1px solid #e2e8f0;
+        padding-top: 8px;
+        margin-top: 6px;
     }
     </style>
 
@@ -382,7 +399,7 @@ menu = st.sidebar.radio(
     ],
 )
 
-# ৬. বই অনুসন্ধান (পিডিফ ডিজাইন + হাইলাইটেড সার্চ বক্স)
+# ৬. বই অনুসন্ধান (পিডিফ ডিজাইন + হাইলাইটেড সার্চ বক্স + সেন্টার্ড ডিটেইল্ড ফুটার)
 if menu == "🔍 Book Search":
   if not catalog.empty:
     latest_book_title = "N/A"
@@ -520,11 +537,18 @@ if menu == "🔍 Book Search":
       except TypeError:
         st.dataframe(filtered_catalog, use_container_width=True)
 
+    # সেন্টার্ড ও ডিটেইল্ড ফুটার
     st.markdown(
-        """
+        f"""
         <div class="pdf-footer">
-            <span><strong>Departmental Library Management System</strong> &bull; Department of Banking &amp; Insurance, University of Chittagong</span>
-            <span>Page 1 of 1</span>
+            <div class="pdf-footer-title">🏛️ Departmental Library Management System</div>
+            <div class="pdf-footer-meta">
+                Department of Banking &amp; Insurance &bull; University of Chittagong<br>
+                📍 Room No. 304 &bull; ⏰ Open: Sun&ndash;Thu (9:00 AM &ndash; 4:00 PM) &bull; 📚 Total Indexed Titles: {len(catalog)}
+            </div>
+            <div class="pdf-footer-copy">
+                Live Google Sheets Catalog &bull; Academic Reference &amp; Shelf Locator Portal &bull; Page 1 of 1
+            </div>
         </div>
         """,
         unsafe_allow_html=True,
