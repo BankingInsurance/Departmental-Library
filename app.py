@@ -9,7 +9,7 @@ st.set_page_config(
     page_title="Banking & Insurance LMS", page_icon="🏛️", layout="wide"
 )
 
-# ২. কাস্টম CSS ডিজাইন, বাটন হোভার, টোটাল বুকস কার্ড, ওয়েলকাম ব্যানার ও হেডার
+# ২. কাস্টম CSS ডিজাইন, বাটন হোভার, সমান উচ্চতার কার্ড, সার্চ বক্স ও হেডার
 st.markdown(
     """
     <style>
@@ -46,14 +46,26 @@ st.markdown(
         transition: all 0.2s ease-in-out;
     }
 
-    /* টোটাল বুক টাইটেলস কার্ডের স্টাইল */
+    /* পাশাপাশি থাকা কলামগুলোকে সমান উচ্চতায় রাখা */
+    div[data-testid="stHorizontalBlock"] {
+        align-items: stretch !important;
+    }
+    div[data-testid="stHorizontalBlock"] > div[data-testid="column"] > div {
+        height: 100% !important;
+    }
+    div[data-testid="stHorizontalBlock"] > div[data-testid="column"] > div > div[data-testid="stMarkdownContainer"] {
+        height: 100% !important;
+    }
+
+    /* টোটাল বুক টাইটেলস কার্ডের স্টাইল (পাশের বক্সের সমান হাইট) */
     .total-books-card {
         background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%);
         border: 1px solid #cbd5e1;
         border-top: 4px solid #1e3c72;
         border-radius: 14px;
         padding: 22px 20px;
-        min-height: 155px;
+        height: 100%;
+        min-height: 165px;
         display: flex;
         flex-direction: column;
         justify-content: center;
@@ -69,7 +81,7 @@ st.markdown(
         letter-spacing: 0.3px;
     }
     .total-books-number {
-        font-size: 38px;
+        font-size: 40px;
         font-weight: 800;
         color: #1e3c72;
         line-height: 1.1;
@@ -77,7 +89,7 @@ st.markdown(
     .total-books-sub {
         font-size: 12px;
         color: #64748b;
-        margin-top: 6px;
+        margin-top: 8px;
     }
 
     /* ডান পাশের ওয়েলকাম ও নোটিশ কার্ড */
@@ -87,7 +99,8 @@ st.markdown(
         border-left: 5px solid #1e3c72;
         border-radius: 14px;
         padding: 20px 24px;
-        min-height: 155px;
+        height: 100%;
+        min-height: 165px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
@@ -129,6 +142,44 @@ st.markdown(
         padding: 5px 12px;
         border-radius: 6px;
         border: 1px solid #e2e8f0;
+    }
+
+    /* সার্চ সেকশন ও স্টাইলিশ বক্স */
+    .search-section-box {
+        background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+        border: 1px solid #cbd5e1;
+        border-top: 4px solid #1e3c72;
+        border-radius: 14px;
+        padding: 20px 22px 14px 22px;
+        margin-bottom: 18px;
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+    .search-heading {
+        margin: 0 0 4px 0;
+        font-size: 20px;
+        font-weight: 700;
+        color: #1e3c72;
+    }
+    .search-subtext {
+        margin: 0 0 14px 0;
+        font-size: 13.5px;
+        color: #475569;
+    }
+    div[data-baseweb="select"] > div {
+        background-color: #ffffff !important;
+        border-radius: 10px !important;
+        border: 1.5px solid #94a3b8 !important;
+        min-height: 46px !important;
+        box-shadow: 0 2px 6px rgba(30, 60, 114, 0.05) !important;
+        transition: all 0.2s ease-in-out !important;
+    }
+    div[data-baseweb="select"] > div:hover {
+        border-color: #1e3c72 !important;
+        box-shadow: 0 4px 10px rgba(30, 60, 114, 0.12) !important;
+    }
+    div[data-baseweb="select"] > div:focus-within {
+        border-color: #1e3c72 !important;
+        box-shadow: 0 0 0 3px rgba(30, 60, 114, 0.18) !important;
     }
     </style>
 
@@ -250,10 +301,8 @@ menu = st.sidebar.radio(
     ],
 )
 
-# ৬. বই অনুসন্ধান (Total Book Titles + Welcome Banner + Live Autocomplete + Cover)
+# ৬. বই অনুসন্ধান (Total Book Titles + Welcome Banner + Styled Search Box + Cover)
 if menu == "🔍 Book Search":
-  st.subheader("📚 Library Book and Shelf Location Search")
-
   if not catalog.empty:
     # সর্বশেষ যুক্ত হওয়া বইয়ের টাইটেল নিরাপদে খুঁজে বের করা
     latest_book_title = "N/A"
@@ -263,7 +312,7 @@ if menu == "🔍 Book Search":
       if not non_empty_titles.empty:
         latest_book_title = non_empty_titles.iloc[-1]
 
-    left_col, right_col = st.columns([1.15, 2.85], vertical_alignment="center")
+    left_col, right_col = st.columns([1.15, 2.85], vertical_alignment="top")
 
     with left_col:
       st.markdown(
@@ -297,6 +346,17 @@ if menu == "🔍 Book Search":
       )
 
     st.markdown("---")
+
+    # সার্চ বক্সের ঠিক ওপরে শিরোনাম ও স্টাইলিশ কন্টেইনার
+    st.markdown(
+        """
+        <div class="search-section-box">
+            <div class="search-heading">📚 Library Book and Shelf Location Search</div>
+            <div class="search-subtext">Type a book title or author name below to find its shelf location and book cover instantly.</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
     # সাজেশনে শুধুমাত্র বইয়ের নাম ও লেখকের নাম দেখানো হচ্ছে
     search_options = [
