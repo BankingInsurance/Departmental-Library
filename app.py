@@ -201,6 +201,7 @@ menu = st.sidebar.radio(
 
 # ৬. বই অনুসন্ধান (Total Book Titles + Welcome Banner + Live Autocomplete + Cover)
 if menu == "🔍 Book Search":
+    st.subheader("📚 Library Book and Shelf Location Search")
 
   if not catalog.empty:
     # সর্বশেষ যুক্ত হওয়া বইয়ের টাইটেল নিরাপদে খুঁজে বের করা
@@ -232,7 +233,6 @@ if menu == "🔍 Book Search":
           """,
           unsafe_allow_html=True,
       )
-st.subheader("📚 Library Book and Shelf Location Search")
     st.markdown("---")
 
     # সাজেশনে শুধুমাত্র বইয়ের নাম ও লেখকের নাম দেখানো হচ্ছে
