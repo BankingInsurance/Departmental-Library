@@ -9,7 +9,7 @@ st.set_page_config(
     page_title="Banking & Insurance LMS", page_icon="🏛️", layout="wide"
 )
 
-# ২. পিডিফ অনুযায়ী কাস্টম CSS ডিজাইন, হাইলাইটেড সার্চ বক্স ও সেন্টার্ড ডিটেইল্ড ফুটার
+# ২. পিডিফ অনুযায়ী কাস্টম CSS ডিজাইন, হাইলাইটেড সার্চ বক্স, হোভার ইফেক্ট ও সেন্টার্ড ডিটেইল্ড ফুটার
 st.markdown(
     """
     <style>
@@ -173,10 +173,18 @@ st.markdown(
         border: 1.5px solid #93c5fd;
         border-left: 6px solid #1b365d;
         border-radius: 14px;
-        padding: 18px 22px 10px 22px;
+        padding: 18px 22px 18px 22px;
         margin-top: 18px;
         margin-bottom: 18px;
         box-shadow: 0 6px 18px rgba(27, 54, 93, 0.10);
+        transition: all 0.25s ease-in-out;
+    }
+    .pdf-search-card:hover {
+        background: linear-gradient(135deg, #f8fbff 0%, #dbeafe 100%);
+        border-color: #2563eb;
+        border-left-color: #0f294a;
+        box-shadow: 0 10px 24px rgba(29, 78, 216, 0.18);
+        transform: translateY(-2px);
     }
     .pdf-search-top {
         display: flex;
@@ -200,35 +208,56 @@ st.markdown(
         padding: 3px 10px;
         border-radius: 999px;
         letter-spacing: 0.3px;
+        transition: background-color 0.25s ease-in-out;
+    }
+    .pdf-search-card:hover .pdf-search-badge {
+        background-color: #1d4ed8;
     }
     .pdf-search-hint {
-        margin: 0 0 8px 0;
+        margin: 0 0 10px 0;
         font-size: 13px;
         color: #334155;
     }
 
-    /* Selectbox লেবেল ও ইনপুট বক্সকে আরও স্পষ্ট ও দৃশ্যমান করা */
-    div[data-testid="stSelectbox"] label p {
+    /* সার্চ বক্সের ভেতরের Selectbox লেবেল ও ইনপুট হোভার স্টাইল */
+    .pdf-search-card div[data-testid="stSelectbox"] label p {
         font-size: 14px !important;
         font-weight: 700 !important;
         color: #0f172a !important;
+        transition: color 0.2s ease-in-out !important;
     }
-    div[data-baseweb="select"] > div {
+    .pdf-search-card:hover div[data-testid="stSelectbox"] label p {
+        color: #1e3a8a !important;
+    }
+    .pdf-search-card div[data-baseweb="select"] > div {
         background-color: #ffffff !important;
         border-radius: 10px !important;
         border: 2px solid #1b365d !important;
         min-height: 48px !important;
         box-shadow: 0 3px 10px rgba(27, 54, 93, 0.08) !important;
+        transition: all 0.22s ease-in-out !important;
+    }
+    .pdf-search-card div[data-baseweb="select"] > div:hover {
+        background-color: #eff6ff !important;
+        border-color: #1d4ed8 !important;
+        box-shadow: 0 6px 16px rgba(29, 78, 216, 0.22) !important;
+    }
+    .pdf-search-card div[data-baseweb="select"] > div:focus-within {
+        background-color: #ffffff !important;
+        border-color: #1d4ed8 !important;
+        box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.22) !important;
+    }
+
+    /* অন্যান্য Selectbox (যেমন Shelf Filter)-এর সাধারণ স্টাইল */
+    div[data-baseweb="select"] > div {
+        background-color: #ffffff !important;
+        border-radius: 8px !important;
+        border: 1px solid #cbd5e1 !important;
+        min-height: 42px !important;
         transition: all 0.2s ease-in-out !important;
     }
     div[data-baseweb="select"] > div:hover {
-        background-color: #f8fafc !important;
-        border-color: #0f294a !important;
-        box-shadow: 0 5px 14px rgba(27, 54, 93, 0.16) !important;
-    }
-    div[data-baseweb="select"] > div:focus-within {
-        border-color: #1d4ed8 !important;
-        box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.20) !important;
+        border-color: #1b365d !important;
     }
 
     /* ক্যাটালগ কার্ড হেডার */
@@ -399,7 +428,7 @@ menu = st.sidebar.radio(
     ],
 )
 
-# ৬. বই অনুসন্ধান (পিডিফ ডিজাইন + হাইলাইটেড সার্চ বক্স + সেন্টার্ড ডিটেইল্ড ফুটার)
+# ৬. বই অনুসন্ধান
 if menu == "🔍 Book Search":
   if not catalog.empty:
     latest_book_title = "N/A"
@@ -447,31 +476,32 @@ if menu == "🔍 Book Search":
           unsafe_allow_html=True,
       )
 
-    # চোখে পড়ার মতো হাইলাইটেড সার্চ বক্স কার্ড
-    st.markdown(
-        """
-        <div class="pdf-search-card">
-            <div class="pdf-search-top">
-                <div class="pdf-search-title">🔍 Library Book and Shelf Location Search</div>
-                <span class="pdf-search-badge">Instant Shelf &amp; Cover Lookup</span>
-            </div>
-            <div class="pdf-search-hint">Click the search box below and type a book title or author name to locate its shelf immediately.</div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+    # Library Book and Shelf Location Search বক্সের ভেতরে Search by book title or author বক্স
+    with st.container():
+      st.markdown(
+          """
+          <div class="pdf-search-card">
+              <div class="pdf-search-top">
+                  <div class="pdf-search-title">🔍 Library Book and Shelf Location Search</div>
+                  <span class="pdf-search-badge">Instant Shelf &amp; Cover Lookup</span>
+              </div>
+              <div class="pdf-search-hint">Click the search box below and type a book title or author name to locate its shelf immediately.</div>
+          </div>
+          """,
+          unsafe_allow_html=True,
+      )
 
-    search_options = [
-        f"{row.get('Title', '')} — {row.get('Author') if str(row.get('Author', '')).strip() else 'Unknown Author'}"
-        for _, row in catalog.iterrows()
-    ]
+      search_options = [
+          f"{row.get('Title', '')} — {row.get('Author') if str(row.get('Author', '')).strip() else 'Unknown Author'}"
+          for _, row in catalog.iterrows()
+      ]
 
-    selected_option = st.selectbox(
-        "Search by book title or author:",
-        options=search_options,
-        index=None,
-        placeholder="Start typing book title or author...",
-    )
+      selected_option = st.selectbox(
+          "Search by book title or author:",
+          options=search_options,
+          index=None,
+          placeholder="Start typing book title or author...",
+      )
 
     st.markdown("<br>", unsafe_allow_html=True)
 
