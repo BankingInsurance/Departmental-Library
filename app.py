@@ -167,24 +167,25 @@ st.markdown(
         border-radius: 999px;
     }
 
-    /* চোখে পড়ার মতো হাইলাইটেড সার্চ কার্ড */
+    /* চোখে পড়ার মতো হাইলাইটেড সার্চ কার্ড ও ভেতরে বসা Selectbox */
     .pdf-search-card {
         background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
         border: 1.5px solid #93c5fd;
         border-left: 6px solid #1b365d;
         border-radius: 14px;
-        padding: 18px 22px 18px 22px;
+        padding: 18px 22px 62px 22px;
         margin-top: 18px;
-        margin-bottom: 18px;
+        margin-bottom: -14px;
         box-shadow: 0 6px 18px rgba(27, 54, 93, 0.10);
         transition: all 0.25s ease-in-out;
+        position: relative;
+        z-index: 1;
     }
     .pdf-search-card:hover {
         background: linear-gradient(135deg, #f8fbff 0%, #dbeafe 100%);
         border-color: #2563eb;
         border-left-color: #0f294a;
         box-shadow: 0 10px 24px rgba(29, 78, 216, 0.18);
-        transform: translateY(-2px);
     }
     .pdf-search-top {
         display: flex;
@@ -214,50 +215,67 @@ st.markdown(
         background-color: #1d4ed8;
     }
     .pdf-search-hint {
-        margin: 0 0 10px 0;
+        margin: 0;
         font-size: 13px;
         color: #334155;
     }
 
-    /* সার্চ বক্সের ভেতরের Selectbox লেবেল ও ইনপুট হোভার স্টাইল */
-    .pdf-search-card div[data-testid="stSelectbox"] label p {
+    /* সার্চ কার্ডের ঠিক নিচের selectbox-কে কার্ডের ভেতরে নিয়ে আসা */
+    .pdf-search-card + div[data-testid="stSelectbox"],
+    div:has(> .pdf-search-card) + div[data-testid="stSelectbox"] {
+        margin-top: -46px !important;
+        padding: 0 22px 14px 22px !important;
+        position: relative !important;
+        z-index: 5 !important;
+    }
+    div[data-testid="stSelectbox"]:has(> label) {
+        margin-top: -46px;
+        padding-left: 22px;
+        padding-right: 22px;
+        position: relative;
+        z-index: 5;
+    }
+    div[data-testid="stSelectbox"] label p {
         font-size: 14px !important;
         font-weight: 700 !important;
         color: #0f172a !important;
         transition: color 0.2s ease-in-out !important;
     }
-    .pdf-search-card:hover div[data-testid="stSelectbox"] label p {
-        color: #1e3a8a !important;
-    }
-    .pdf-search-card div[data-baseweb="select"] > div {
+    div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
         background-color: #ffffff !important;
         border-radius: 10px !important;
         border: 2px solid #1b365d !important;
-        min-height: 48px !important;
+        min-height: 46px !important;
         box-shadow: 0 3px 10px rgba(27, 54, 93, 0.08) !important;
         transition: all 0.22s ease-in-out !important;
     }
-    .pdf-search-card div[data-baseweb="select"] > div:hover {
+    div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:hover {
         background-color: #eff6ff !important;
         border-color: #1d4ed8 !important;
         box-shadow: 0 6px 16px rgba(29, 78, 216, 0.22) !important;
     }
-    .pdf-search-card div[data-baseweb="select"] > div:focus-within {
+    div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:focus-within {
         background-color: #ffffff !important;
         border-color: #1d4ed8 !important;
         box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.22) !important;
     }
 
-    /* অন্যান্য Selectbox (যেমন Shelf Filter)-এর সাধারণ স্টাইল */
-    div[data-baseweb="select"] > div {
+    /* ক্যাটালগ সেকশনের Shelf Filter-এর সাধারণ স্টাইল ও ওভাররাইড */
+    .catalog-filter-wrap div[data-testid="stSelectbox"] {
+        margin-top: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+    .catalog-filter-wrap div[data-baseweb="select"] > div {
         background-color: #ffffff !important;
         border-radius: 8px !important;
         border: 1px solid #cbd5e1 !important;
         min-height: 42px !important;
-        transition: all 0.2s ease-in-out !important;
+        box-shadow: none !important;
     }
-    div[data-baseweb="select"] > div:hover {
+    .catalog-filter-wrap div[data-baseweb="select"] > div:hover {
         border-color: #1b365d !important;
+        background-color: #f8fafc !important;
     }
 
     /* ক্যাটালগ কার্ড হেডার */
@@ -477,31 +495,30 @@ if menu == "🔍 Book Search":
       )
 
     # Library Book and Shelf Location Search বক্সের ভেতরে Search by book title or author বক্স
-    with st.container():
-      st.markdown(
-          """
-          <div class="pdf-search-card">
-              <div class="pdf-search-top">
-                  <div class="pdf-search-title">🔍 Library Book and Shelf Location Search</div>
-                  <span class="pdf-search-badge">Instant Shelf &amp; Cover Lookup</span>
-              </div>
-              <div class="pdf-search-hint">Click the search box below and type a book title or author name to locate its shelf immediately.</div>
-          </div>
-          """,
-          unsafe_allow_html=True,
-      )
+    st.markdown(
+        """
+        <div class="pdf-search-card">
+            <div class="pdf-search-top">
+                <div class="pdf-search-title">🔍 Library Book and Shelf Location Search</div>
+                <span class="pdf-search-badge">Instant Shelf &amp; Cover Lookup</span>
+            </div>
+            <div class="pdf-search-hint">Click the search box below and type a book title or author name to locate its shelf immediately.</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
-      search_options = [
-          f"{row.get('Title', '')} — {row.get('Author') if str(row.get('Author', '')).strip() else 'Unknown Author'}"
-          for _, row in catalog.iterrows()
-      ]
+    search_options = [
+        f"{row.get('Title', '')} — {row.get('Author') if str(row.get('Author', '')).strip() else 'Unknown Author'}"
+        for _, row in catalog.iterrows()
+    ]
 
-      selected_option = st.selectbox(
-          "Search by book title or author:",
-          options=search_options,
-          index=None,
-          placeholder="Start typing book title or author...",
-      )
+    selected_option = st.selectbox(
+        "Search by book title or author:",
+        options=search_options,
+        index=None,
+        placeholder="Start typing book title or author...",
+    )
 
     st.markdown("<br>", unsafe_allow_html=True)
 
@@ -518,6 +535,7 @@ if menu == "🔍 Book Search":
           unsafe_allow_html=True,
       )
     with head_right:
+      st.markdown('<div class="catalog-filter-wrap">', unsafe_allow_html=True)
       if "Shelf_No" in catalog.columns:
         shelves = sorted([
             str(s).strip()
@@ -531,6 +549,7 @@ if menu == "🔍 Book Search":
         )
       else:
         shelf_choice = "All Shelves"
+      st.markdown("</div>", unsafe_allow_html=True)
 
     filtered_catalog = (
         catalog[
