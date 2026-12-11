@@ -18,6 +18,7 @@ st.markdown(
 
     .stApp {
         background-color: #f1f5f9;
+        color: #0f172a;
     }
 
     .pdf-header-card {
@@ -296,6 +297,37 @@ st.markdown(
         color: #64748b;
     }
 
+    /* বুক কার্ড ও হেডিংয়ের টেক্সট কালার স্পষ্ট রাখা */
+    div[data-testid="stVerticalBlockBorderWrapper"] {
+        background-color: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 12px !important;
+        color: #0f172a !important;
+        box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05) !important;
+    }
+    div[data-testid="stVerticalBlockBorderWrapper"] p,
+    div[data-testid="stVerticalBlockBorderWrapper"] h1,
+    div[data-testid="stVerticalBlockBorderWrapper"] h2,
+    div[data-testid="stVerticalBlockBorderWrapper"] h3,
+    div[data-testid="stVerticalBlockBorderWrapper"] span,
+    div[data-testid="stVerticalBlockBorderWrapper"] strong,
+    div[data-testid="stVerticalBlockBorderWrapper"] small,
+    div[data-testid="stImageCaption"] {
+        color: #0f172a !important;
+        opacity: 1 !important;
+    }
+    div[data-testid="stVerticalBlockBorderWrapper"] code {
+        background-color: #e2e8f0 !important;
+        color: #1b365d !important;
+        font-weight: 700 !important;
+        padding: 3px 8px !important;
+        border-radius: 6px !important;
+    }
+    h3, .stMarkdown h3 {
+        color: #1b365d !important;
+        opacity: 1 !important;
+    }
+
     /* সেন্টার্ড ও ডিটেইল্ড ফুটার */
     .pdf-footer {
         margin-top: 28px;
@@ -394,25 +426,55 @@ def fetch_book_cover(title, author=""):
 def render_book_card(book):
   cover_url = fetch_book_cover(book.get("Title", ""), book.get("Author", ""))
 
+  title_val = (
+      str(book.get("Title", "")).strip() if pd.notna(book.get("Title")) else ""
+  )
+  author_val = (
+      str(book.get("Author", "")).strip()
+      if pd.notna(book.get("Author"))
+      else ""
+  )
+  subject_val = (
+      str(book.get("Subject", "")).strip()
+      if pd.notna(book.get("Subject"))
+      else ""
+  )
+  shelf_val = (
+      str(book.get("Shelf_No", "")).strip()
+      if pd.notna(book.get("Shelf_No"))
+      else ""
+  )
+
+  avail_raw = book.get("Available_Copies", 0)
+  avail_val = (
+      int(avail_raw)
+      if pd.notna(avail_raw) and str(avail_raw).strip() != ""
+      else 0
+  )
+
   with st.container(border=True):
     img_col, info_col = st.columns([1, 3])
 
     with img_col:
       st.image(
           cover_url,
-          caption=str(book.get("Title", "Book Cover")),
+          caption=title_val if title_val else "Book Cover",
           use_container_width=True,
       )
 
     with info_col:
-      st.markdown(f"### 📘 {book.get('Title', 'N/A')}")
+      st.markdown(f"### 📘 {title_val if title_val else 'N/A'}")
       c1, c2 = st.columns(2)
-      c1.markdown(f"**✍️ Author:**  \n{book.get('Author', 'N/A')}")
-      c2.markdown(f"**🏷️ Subject:**  \n{book.get('Subject', 'N/A')}")
+      c1.markdown(
+          f"**✍️ Author:**  \n{author_val if author_val else 'Unknown Author'}"
+      )
+      c2.markdown(f"**🏷️ Subject:**  \n{subject_val if subject_val else 'N/A'}")
 
       c3, c4 = st.columns(2)
-      c3.markdown(f"**📍 Shelf No:**  \n`{book.get('Shelf_No', 'N/A')}`")
-      c4.markdown(f"**📦 Available:**  \n{book.get('Available_Copies', 0)} Copies")
+      c3.markdown(
+          f"**📍 Shelf No:**  \n`{shelf_val if shelf_val else 'N/A'}`"
+      )
+      c4.markdown(f"**📦 Available:**  \n{avail_val} Copies")
 
 
 try:
